@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astro-Decode ✨</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://razorpay.com"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">✨ Astro-Decode</div>
+      <button id="langToggle" class="lang-btn">English</button>
+    </header>
+
+    <section class="hero">
+      <h1 id="heroTitle">നിങ്ങളുടെ കോസ്മിക് വൈബ് അറിയാം 🔮</h1>
+      <p id="heroSub">പേരും ജനനത്തീയതിയും നൽകൂ, നിങ്ങളുടെ രഹസ്യങ്ങൾ AI വെളിപ്പെടുത്തും.</p>
+    </section>
+
+    <section id="inputSection" class="card form-card">
+      <form id="astroForm">
+        <div class="input-group">
+          <label id="labelName" for="userName">നിങ്ങളുടെ പേര്</label>
+          <input type="text" id="userName" placeholder="ഉദാ: അർജുൻ / ദിയ" required>
+        </div>
+
+        <div class="input-group">
+          <label id="labelDob" for="userDob">ജനനത്തീയതി (DOB)</label>
+          <input type="date" id="userDob" required>
+        </div>
+
+        <div class="input-group">
+          <label id="labelGender">ലിംഗം (Gender)</label>
+          <div class="gender-options">
+            <label class="radio-box">
+              <input type="radio" name="gender" value="Male" checked>
+              <span id="genderMale">Male (പുരുഷൻ)</span>
+            </label>
+            <label class="radio-box">
+              <input type="radio" name="gender" value="Female">
+              <span id="genderFemale">Female (സ്ത്രീ)</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" id="startBtn" class="primary-btn">എന്റെ ഭാവി പരിശോധിക്കൂ ✨</button>
+      </form>
+    </section>
+
+    <section id="decodeSection" class="hidden">
+      <div class="user-badge">
+        <span id="displayUserInfo"></span>
+        <button id="editBtn" class="small-btn">മാറ്റുക</button>
+      </div>
+
+      <div class="section-block">
+        <h2 id="freeHeading">🎁 സൗജന്യ ചോദ്യങ്ങൾ (ഏതെങ്കിലും ഒരെണ്ണം തിരഞ്ഞെടുക്കൂ)</h2>
+        <p id="freeSub" class="sub-note">ഒരെണ്ണം മാത്രമേ സൗജന്യമായി തുറക്കാൻ കഴിയൂ!</p>
+        <div id="freeQuestionsGrid" class="questions-grid"></div>
+      </div>
+
+      <div id="answerBox" class="answer-card hidden">
+        <h3 id="activeQuestionTitle"></h3>
+        <div id="loader" class="loader hidden">✨ AI നിങ്ങളുടെ നക്ഷത്രങ്ങൾ വായിക്കുന്നു...</div>
+        <p id="answerText"></p>
+      </div>
+
+      <div class="section-block paid-block">
+        <div class="paid-header">
+          <h2 id="paidHeading">🔒 പ്രീമിയം രഹസ്യങ്ങൾ (7 + 2 ചോദ്യങ്ങൾ)</h2>
+          <button id="unlockAllBtn" class="unlock-btn">₹11 നൽകി എല്ലാം തുറക്കൂ 🔓</button>
+        </div>
+        <div id="paidQuestionsGrid" class="questions-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
