@@ -7,7 +7,7 @@ export default async function handler(req, res) {
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
-    return res.status(500).json({ error: "GEMINI_API_KEY is missing in Vercel environment variables." });
+    return res.status(500).json({ error: "GEMINI_API_KEY is missing in Vercel." });
   }
 
   const languageRule =
@@ -26,7 +26,7 @@ export default async function handler(req, res) {
     Strict Rules:
     1. ${languageRule}
     2. Keep the response VERY SHORT and clear (maximum 3 short sentences). Do not write long paragraphs.
-    3. Make it specific, intriguing, and directly answer the question (e.g., if asked about partner's name initial, give a specific letter based on numerology; if asked about age/year, give a realistic timeframe).
+    3. Make it specific, intriguing, and directly answer the question.
     4. Never say "As an AI" or give boring disclaimers. Be confident and engaging.
   `;
 
@@ -51,6 +51,6 @@ export default async function handler(req, res) {
     const answer = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response generated.";
     return res.status(200).json({ answer });
   } catch (error) {
-    return res.status(500).json({ error: "Internal Server Error" });
+    return res.status(500).json({ error: "Server Error: " + error.message });
   }
 }
