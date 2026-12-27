@@ -6,8 +6,7 @@ fetch("/api/config")
     RAZORPAY_KEY_ID = data.razorpayKey;
   });
 
-
-let currentLang = "ml"; // Default Malayalam
+let currentLang = "ml";
 let userData = { name: "", dob: "", gender: "Male" };
 let freeUsed = false;
 let unlockedAll = false;
@@ -83,7 +82,6 @@ const content = {
   }
 };
 
-// Update UI Language
 function updateLanguageUI() {
   const t = content[currentLang];
   document.getElementById("langToggle").innerText = t.langBtn;
@@ -112,15 +110,13 @@ function updateLanguageUI() {
   renderQuestions();
 }
 
-// Toggle Language Button
 document.getElementById("langToggle").addEventListener("click", () => {
   currentLang = currentLang === "ml" ? "en" : "ml";
-  cachedAnswers = {}; // Reset cache so answers generate in the newly selected language
+  cachedAnswers = {};
   document.getElementById("answerBox").classList.add("hidden");
   updateLanguageUI();
 });
 
-// Handle Form Submit
 document.getElementById("astroForm").addEventListener("submit", (e) => {
   e.preventDefault();
   userData.name = document.getElementById("userName").value.trim();
@@ -133,14 +129,12 @@ document.getElementById("astroForm").addEventListener("submit", (e) => {
   renderQuestions();
 });
 
-// Edit User Details
 document.getElementById("editBtn").addEventListener("click", () => {
   document.getElementById("decodeSection").classList.add("hidden");
   document.getElementById("inputSection").classList.remove("hidden");
   document.getElementById("answerBox").classList.add("hidden");
 });
 
-// Render Free & Paid Question Cards
 function renderQuestions() {
   const t = content[currentLang];
   const freeGrid = document.getElementById("freeQuestionsGrid");
@@ -148,7 +142,6 @@ function renderQuestions() {
   freeGrid.innerHTML = "";
   paidGrid.innerHTML = "";
 
-  // Render 3 Free Questions
   t.freeQuestions.forEach((q) => {
     const isUnlocked = unlockedAll || !freeUsed || activeQuestionId === q.id;
     const btn = document.createElement("button");
@@ -158,7 +151,6 @@ function renderQuestions() {
     freeGrid.appendChild(btn);
   });
 
-  // Render 7 Paid Questions
   t.paidQuestions.forEach((q) => {
     const btn = document.createElement("button");
     btn.className = `q-card ${!unlockedAll ? "locked" : ""} ${activeQuestionId === q.id ? "active" : ""}`;
@@ -168,7 +160,6 @@ function renderQuestions() {
   });
 }
 
-// Handle Question Click
 async function handleQuestionClick(questionObj, isFreeCategory, isAllowed) {
   if (!isAllowed) {
     triggerRazorpayPayment();
@@ -193,7 +184,6 @@ async function handleQuestionClick(questionObj, isFreeCategory, isAllowed) {
   activeTitle.innerText = questionObj.text;
   answerBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-  // Return cached answer if already fetched
   const cacheKey = `${currentLang}_${questionObj.id}`;
   if (cachedAnswers[cacheKey]) {
     loader.classList.add("hidden");
@@ -225,15 +215,14 @@ async function handleQuestionClick(questionObj, isFreeCategory, isAllowed) {
       cachedAnswers[cacheKey] = data.answer;
       answerText.innerText = data.answer;
     } else {
-      answerText.innerText = "Error fetching prediction. Please try again.";
+      answerText.innerText = "Error: " + (data.error || "Unknown error");
     }
   } catch (err) {
     loader.classList.add("hidden");
-    answerText.innerText = "Network error. Please check your connection.";
+    answerText.innerText = "Network error: " + err.message;
   }
 }
 
-// Razorpay ₹11 Payment Integration
 document.getElementById("unlockAllBtn").addEventListener("click", triggerRazorpayPayment);
 
 function triggerRazorpayPayment() {
@@ -241,7 +230,7 @@ function triggerRazorpayPayment() {
 
   const options = {
     key: RAZORPAY_KEY_ID,
-    amount: 1100, // ₹11 in paise
+    amount: 1100,
     currency: "INR",
     name: "Astro-Decode",
     description: "Unlock All 9 Cosmic Secrets",
@@ -264,5 +253,4 @@ function triggerRazorpayPayment() {
   rzp.open();
 }
 
-// Initialize Default UI
 updateLanguageUI();
