@@ -8,8 +8,11 @@ fetch("/api/config")
 
 let currentLang = "ml";
 let userData = { name: "", dob: "", gender: "Male" };
-let freeUsed = false;
-let unlockedAll = false;
+
+let freeUsed = localStorage.getItem("astro_free_used") === "true";
+let usedFreeQuestionId = localStorage.getItem("astro_free_qid") || null;
+let unlockedAll = localStorage.getItem("astro_unlocked_all") === "true";
+
 let activeQuestionId = null;
 let cachedAnswers = {};
 
@@ -83,7 +86,6 @@ const content = {
     ]
   }
 };
-
 function updateLanguageUI() {
   const t = content[currentLang];
   document.getElementById("langToggle").innerText = t.langBtn;
@@ -145,7 +147,7 @@ function renderQuestions() {
   paidGrid.innerHTML = "";
 
   t.freeQuestions.forEach((q) => {
-    const isUnlocked = unlockedAll || !freeUsed || activeQuestionId === q.id;
+    const isUnlocked = unlockedAll || !freeUsed || usedFreeQuestionId === q.id;
     const btn = document.createElement("button");
     btn.className = `q-card ${!isUnlocked ? "locked" : ""} ${activeQuestionId === q.id ? "active" : ""}`;
     btn.innerHTML = `<span>${q.text}</span><span>${isUnlocked ? "✨" : t.lockedTag}</span>`;
@@ -170,6 +172,9 @@ async function handleQuestionClick(questionObj, isFreeCategory, isAllowed) {
 
   if (isFreeCategory && !freeUsed && !unlockedAll) {
     freeUsed = true;
+    usedFreeQuestionId = questionObj.id;
+    localStorage.setItem("astro_free_used", "true");
+    localStorage.setItem("astro_free_qid", questionObj.id);
     activeQuestionId = questionObj.id;
     renderQuestions();
   } else {
@@ -236,18 +241,15 @@ function triggerRazorpayPayment() {
     currency: "INR",
     name: "Astro-Decode",
     description: "Total ₹11 - Unlock All 9 Cosmic Secrets",
+    prefill: { name: userData.name },
+    theme: { color: "#8b5cf6" },
     handler: function (response) {
       if (response.razorpay_payment_id) {
         unlockedAll = true;
+        localStorage.setItem("astro_unlocked_all", "true");
         updateLanguageUI();
         alert(currentLang === "ml" ? "🎉 പേയ്മെന്റ് വിജയിച്ചു! എല്ലാ ചോദ്യങ്ങളും അൺലോക്ക് ആയി." : "🎉 Payment Successful! All questions unlocked.");
       }
-    },
-    prefill: {
-      name: userData.name
-    },
-    theme: {
-      color: "#8b5cf6"
     }
   };
 
