@@ -28,9 +28,10 @@ const content = {
     editBtn: "മാറ്റുക",
     freeHeading: "🎁 സൗജന്യ ചോദ്യങ്ങൾ (ഏതെങ്കിലും ഒരെണ്ണം തിരഞ്ഞെടുക്കൂ)",
     freeSub: "ഒരെണ്ണം മാത്രമേ സൗജന്യമായി തുറക്കാൻ കഴിയൂ!",
-    paidHeading: "🔒 പ്രീമിയം രഹസ്യങ്ങൾ (എല്ലാം അൺലോക്ക് ചെയ്യൂ)",
-    unlockBtn: "₹11 നൽകി എല്ലാം തുറക്കൂ 🔓",
+    paidHeading: "🔒 പ്രീമിയം രഹസ്യങ്ങൾ (എല്ലാ ചോദ്യങ്ങൾക്കും കൂടി ആകെ ₹11 മാത്രം)",
+    unlockBtn: "₹11 (Total) നൽകി എല്ലാം ഒരുമിച്ച് തുറക്കൂ 🔓",
     unlockedBadge: "✅ എല്ലാം അൺലോക്ക് ചെയ്തു!",
+    lockedTag: "🔒 ലോക്ക്ഡ്",
     loading: "✨ AI നിങ്ങളുടെ നക്ഷത്രങ്ങൾ വായിക്കുന്നു...",
     freeQuestions: [
       { id: "f1", text: "നിങ്ങളെ ആരെങ്കിലും നിങ്ങൾ അറിയാതെ പ്രണയിക്കുന്നുണ്ടോ?" },
@@ -61,9 +62,10 @@ const content = {
     editBtn: "Edit",
     freeHeading: "🎁 Free Vibe Check (Pick Any 1)",
     freeSub: "You can only unlock ONE question for free!",
-    paidHeading: "🔒 Premium Secrets (Unlock Everything)",
-    unlockBtn: "Unlock All for ₹11 🔓",
+    paidHeading: "🔒 Premium Secrets (Total ₹11 Only for All Questions)",
+    unlockBtn: "Unlock Everything for ₹11 Total 🔓",
     unlockedBadge: "✅ All Secrets Unlocked!",
+    lockedTag: "🔒 Locked",
     loading: "✨ AI is reading your cosmic chart...",
     freeQuestions: [
       { id: "f1", text: "Does someone secretly have a crush on you?" },
@@ -146,7 +148,7 @@ function renderQuestions() {
     const isUnlocked = unlockedAll || !freeUsed || activeQuestionId === q.id;
     const btn = document.createElement("button");
     btn.className = `q-card ${!isUnlocked ? "locked" : ""} ${activeQuestionId === q.id ? "active" : ""}`;
-    btn.innerHTML = `<span>${q.text}</span><span>${isUnlocked ? "✨" : "🔒 ₹11"}</span>`;
+    btn.innerHTML = `<span>${q.text}</span><span>${isUnlocked ? "✨" : t.lockedTag}</span>`;
     btn.onclick = () => handleQuestionClick(q, true, isUnlocked);
     freeGrid.appendChild(btn);
   });
@@ -154,7 +156,7 @@ function renderQuestions() {
   t.paidQuestions.forEach((q) => {
     const btn = document.createElement("button");
     btn.className = `q-card ${!unlockedAll ? "locked" : ""} ${activeQuestionId === q.id ? "active" : ""}`;
-    btn.innerHTML = `<span>${q.text}</span><span>${unlockedAll ? "✨" : "🔒 ₹11"}</span>`;
+    btn.innerHTML = `<span>${q.text}</span><span>${unlockedAll ? "✨" : t.lockedTag}</span>`;
     btn.onclick = () => handleQuestionClick(q, false, unlockedAll);
     paidGrid.appendChild(btn);
   });
@@ -233,7 +235,7 @@ function triggerRazorpayPayment() {
     amount: 1100,
     currency: "INR",
     name: "Astro-Decode",
-    description: "Unlock All 9 Cosmic Secrets",
+    description: "Total ₹11 - Unlock All 9 Cosmic Secrets",
     handler: function (response) {
       if (response.razorpay_payment_id) {
         unlockedAll = true;
