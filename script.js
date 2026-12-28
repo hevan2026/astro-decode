@@ -232,8 +232,24 @@ async function handleQuestionClick(questionObj, isFreeCategory, isAllowed) {
 
 document.getElementById("unlockAllBtn").addEventListener("click", triggerRazorpayPayment);
 
-function triggerRazorpayPayment() {
+async function triggerRazorpayPayment() {
   if (unlockedAll) return;
+
+  if (!RAZORPAY_KEY_ID) {
+    try {
+      const res = await fetch("/api/config");
+      const data = await res.json();
+      RAZORPAY_KEY_ID = data.razorpayKey;
+    } catch (e) {
+      alert("Payment config error. Please refresh.");
+      return;
+    }
+  }
+
+  if (!RAZORPAY_KEY_ID) {
+    alert("Razorpay Key not found! Check Vercel Environment Variables.");
+    return;
+  }
 
   const options = {
     key: RAZORPAY_KEY_ID,
