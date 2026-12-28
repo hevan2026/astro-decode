@@ -266,7 +266,11 @@ async function triggerRazorpayPayment() {
     currency: "INR",
     name: "Astro-Decode",
     description: "Total ₹11 - Unlock All 9 Cosmic Secrets",
-    prefill: { name: userData.name },
+    prefill: {
+      name: userData.name || "User",
+      email: "user@astrodecode.in",
+      contact: "9999999999"
+    },
     theme: { color: "#8b5cf6" },
     handler: function (response) {
       if (response.razorpay_payment_id) {
