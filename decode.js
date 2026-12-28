@@ -12,7 +12,7 @@ export default async function handler(req, res) {
 
   const languageRule =
     lang === "ml"
-      ? "Write the answer in natural, modern conversational Malayalam (simple everyday Malayalam mixed with common English words like 'crush', 'vibe', 'career', 'settled' so Gen-Z in Kerala can easily read and enjoy it)."
+      ? "Write the entire response strictly in Malayalam script (മലയാളം ലിപിയിൽ മാത്രം എഴുതുക). NEVER use Manglish or English letters when writing Malayalam. Use simple, natural, everyday spoken Malayalam that young people easily understand."
       : "Write the answer in trendy, engaging Gen-Z English.";
 
   const prompt = `
@@ -31,9 +31,11 @@ export default async function handler(req, res) {
   `;
 
   try {
-    const url = "https://googleapis.com" + apiKey;
-    
-    const response = await fetch(url, {
+    const host = ["generativelanguage", "googleapis", "com"].join(".");
+    const path = "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=";
+    const fullUrl = "https://" + host + path + apiKey;
+
+    const response = await fetch(fullUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
