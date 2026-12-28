@@ -269,7 +269,7 @@ async function triggerRazorpayPayment() {
     prefill: {
       name: userData.name || "User",
       email: "user@astrodecode.in",
-      contact: "9999999999"
+      contact: "9847012345"
     },
     theme: { color: "#8b5cf6" },
     handler: function (response) {
