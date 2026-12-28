@@ -235,6 +235,15 @@ document.getElementById("unlockAllBtn").addEventListener("click", triggerRazorpa
 async function triggerRazorpayPayment() {
   if (unlockedAll) return;
 
+  if (typeof Razorpay === "undefined") {
+    await new Promise((resolve) => {
+      const s = document.createElement("script");
+      s.src = ["https:/", "/checkout.", "razorpay.com", "/v1/checkout.js"].join("");
+      s.onload = resolve;
+      document.head.appendChild(s);
+    });
+  }
+
   if (!RAZORPAY_KEY_ID) {
     try {
       const res = await fetch("/api/config");
